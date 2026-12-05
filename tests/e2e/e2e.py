@@ -262,6 +262,8 @@ wp_eval(f"wp_delete_post({librarian_piece}, true);")
 _, _, body = conductor.request(LIBRARY)
 check(f'orchestra_piece={piece_id}">Pirates of the Caribbean</a>' in body.decode() and ">Edit<" not in body.decode(),
       "conductors open the editor by clicking the title of a piece")
+check('class="orchestra-card orchestra-card--linked"' in body.decode(),
+      "conductors open the editor by clicking anywhere on the card of a piece")
 parts = parts_of(piece_id)
 check([(p["name"], p["file"]) for p in parts] == [("Horn 1", "horn1.pdf"), ("Horn 2", "horn2.pdf"), ("Percussion", None)],
       f"parts and sheet music stored in the order of the rows: {parts}")
@@ -510,6 +512,7 @@ check("Gesamtpartitur Märchen" in page and "Partitur-Marchen.pdf" not in page,
       "members see the display name of the piece file, not the file name")
 check("Pirates of the Caribbean</h3>" in page and f"orchestra_piece={piece_id}" not in page,
       "members see the title without a link to the editor")
+check("orchestra-card--linked" not in page, "the cards of members do not open anything")
 _, _, body = member.request(f"/?page_id={library_page}&orchestra_q=Badelt")
 check("Pirates of the Caribbean" in body.decode(), "search by composer")
 _, _, body = member.request(f"/?page_id={library_page}&orchestra_q=Mozart")

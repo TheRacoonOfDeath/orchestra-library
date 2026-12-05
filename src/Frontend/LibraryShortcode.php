@@ -131,14 +131,16 @@ final class LibraryShortcode
 
         $html .= '<div class="orchestra-cards">';
         foreach ($pieces as $piece) {
-            // Those who edit pieces open the editor by clicking the title.
+            // Those who edit pieces open the editor by clicking anywhere on the card; its own buttons and
+            // disclosures stay clickable.
             $title = \esc_html($piece->title);
-            if ($canEdit && \current_user_can('edit_post', $piece->id)) {
-                $title = '<a href="' . \esc_url(\add_query_arg(self::PIECE_PARAMETER, $piece->id, $base)) . '">'
-                    . $title . '</a>';
+            $linked = $canEdit && \current_user_can('edit_post', $piece->id);
+            if ($linked) {
+                $title = '<a class="orchestra-card__link" href="'
+                    . \esc_url(\add_query_arg(self::PIECE_PARAMETER, $piece->id, $base)) . '">' . $title . '</a>';
             }
-            $html .= '<article class="orchestra-card"><div class="orchestra-toolbar"><h3 class="orchestra-card__title">'
-                . $title . '</h3>'
+            $html .= '<article class="orchestra-card' . ($linked ? ' orchestra-card--linked' : '') . '">'
+                . '<div class="orchestra-toolbar"><h3 class="orchestra-card__title">' . $title . '</h3>'
                 . ($piece->archived ? Html::badge(\__('Archived', 'orchestra-library'), 'warning') : '') . '</div>';
             $meta = \array_filter(
                 [$piece->composer, $piece->duration === null ? '' : Duration::format($piece->duration)],

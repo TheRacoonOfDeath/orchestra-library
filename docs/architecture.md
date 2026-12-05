@@ -70,6 +70,10 @@ cannot rename, replace or delete piece files by mistake. Switching tabs drops un
 piece shows only the Piece form and continues on the Parts tab after its first save. The wp-admin
 editor keeps its meta boxes in one form and posts no section, which saves every section.
 
+For those who may edit a piece, its whole card in the list opens the editor (since 0.14.1, `orchestra-card--linked`
+of orchestra-core); the "parts" and "piece files" disclosures and the Download buttons
+of the card stay clickable on their own. Members have no piece page, so their cards open nothing.
+
 ---
 
 ## Domain Model

@@ -16,7 +16,7 @@ Part of the Orchestra plugin suite. Requires the [orchestra-core](https://github
   a name that is shown in the library instead of the file name
 - Private file storage and permission-checked downloads, including zip downloads of several parts
 - The library page `[orchestra_library]`: members search and download; conductors, organizers and librarians create and edit
-  pieces, parts and files there as well (or in **Library** in wp-admin). The piece editor has two
+  pieces, parts and files there as well (or in **Library** in wp-admin); a click anywhere on a piece's card opens its editor. The piece editor has two
   tabs, each saved on its own: **Piece** (title, details, description and the files of the whole
   piece) and **Parts** (the voices with their sheet music). Every part and every file
   of a piece has its own "Download" button; parts without a file say "No sheet music". The parts and
