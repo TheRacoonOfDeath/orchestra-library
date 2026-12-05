@@ -48,6 +48,13 @@ final class PieceForm
     public const FIELD_REMOVE_PART_FILE = 'orchestra_remove_part_file';
     /** The delete button of a piece file submits the file's ID in this field. */
     public const FIELD_DELETE_PIECE_FILE = 'orchestra_delete_piece_file';
+    /**
+     * Which part of the form was submitted: {@see SECTION_PIECE} (details and piece files) or
+     * {@see SECTION_PARTS}. Without it (wp-admin), every section is saved.
+     */
+    public const FIELD_SECTION = 'orchestra_library_section';
+    public const SECTION_PIECE = 'piece';
+    public const SECTION_PARTS = 'parts';
 
     public function __construct(
         private readonly PartRepository $parts,

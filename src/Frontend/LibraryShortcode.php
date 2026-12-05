@@ -29,6 +29,10 @@ final class LibraryShortcode
     public const PIECE_PARAMETER = 'orchestra_piece';
     public const VIEW_PARAMETER = 'orchestra_library_view';
     public const VIEW_INSTRUMENTS = 'instruments';
+    /** The tab of the piece editor: {@see TAB_PIECE} (default) or {@see TAB_PARTS}. */
+    public const TAB_PARAMETER = 'orchestra_piece_tab';
+    public const TAB_PIECE = 'piece';
+    public const TAB_PARTS = 'parts';
 
     private const QUERY_PARAMETER = 'orchestra_q';
     private const ARCHIVED_PARAMETER = 'orchestra_archived';
@@ -205,19 +209,35 @@ final class LibraryShortcode
             return $back . Html::empty(\__('The piece does not exist.', 'orchestra-library'));
         }
 
-        $post = $pieceId > 0 ? \get_post($pieceId) : null;
         $html = $back . '<h2>' . \esc_html($piece === null ? \__('New piece', 'orchestra-library') : $piece->title)
-            . '</h2>'
-            . Form::open(
-                PieceController::ACTION,
-                PieceController::ACTION,
-                ['piece' => $pieceId],
-                ['class' => 'orchestra-form orchestra-form--wide'],
-                true
-            )
-            // Enter in a text field saves instead of pressing the first delete button.
-            . '<button type="submit" class="orchestra-default-submit" tabindex="-1" aria-hidden="true">'
-            . \esc_html__('Save', 'orchestra-library') . '</button>'
+            . '</h2>';
+        if ($piece === null) {
+            return $html . $this->pieceTab(null, $base);
+        }
+
+        // Parts and piece files are on separate tabs, so that working on one cannot touch the other.
+        $tabs = [
+            self::TAB_PIECE => \__('Piece', 'orchestra-library'),
+            self::TAB_PARTS => \__('Parts', 'orchestra-library'),
+        ];
+        $tab = \is_string($_GET[self::TAB_PARAMETER] ?? null) ? $_GET[self::TAB_PARAMETER] : '';
+        $tab = isset($tabs[$tab]) ? $tab : self::TAB_PIECE;
+        $html .= Html::tabs($tabs, $tab, static fn (string $key): string => \add_query_arg(
+            [self::PIECE_PARAMETER => $piece->id, self::TAB_PARAMETER => $key],
+            $base
+        ));
+
+        return $html . ($tab === self::TAB_PARTS ? $this->partsTab($piece, $base) : $this->pieceTab($piece, $base));
+    }
+
+    /**
+     * Title, details, description and piece files.
+     */
+    private function pieceTab(?Piece $piece, string $base): string
+    {
+        $post = $piece === null ? null : \get_post($piece->id);
+
+        return self::openForm($piece->id ?? 0, PieceForm::SECTION_PIECE)
             . '<div class="orchestra-card orchestra-stack">'
             . Html::field(
                 'orchestra-library-title',
@@ -235,21 +255,53 @@ final class LibraryShortcode
                     . \esc_textarea($post->post_content ?? '') . '</textarea>'
             )
             . '</div>'
+            . '<section class="orchestra-stack"><h3>' . \esc_html__('Piece files', 'orchestra-library') . '</h3>'
+            . $this->form->pieceFiles($piece->id ?? 0) . '</section>'
+            . self::closeForm($base);
+    }
+
+    /**
+     * The parts with their sheet music.
+     */
+    private function partsTab(Piece $piece, string $base): string
+    {
+        return self::openForm($piece->id, PieceForm::SECTION_PARTS)
             . '<section class="orchestra-stack"><h3>' . \esc_html__('Parts and sheet music', 'orchestra-library')
             . '</h3>'
-            . $this->form->parts($pieceId) . '</section>'
-            . '<section class="orchestra-stack"><h3>' . \esc_html__('Piece files', 'orchestra-library') . '</h3>'
-            . $this->form->pieceFiles($pieceId) . '</section>'
-            . '<div class="orchestra-actions">' . Form::submit(\__('Save', 'orchestra-library'), 'primary')
-            . Form::link($base, \__('Cancel', 'orchestra-library')) . '</div></form>';
+            . $this->form->parts($piece->id) . '</section>'
+            . self::closeForm($base);
+    }
 
-        return $html;
+    private static function openForm(int $pieceId, string $section): string
+    {
+        return Form::open(
+            PieceController::ACTION,
+            PieceController::ACTION,
+            ['piece' => $pieceId, PieceForm::FIELD_SECTION => $section],
+            ['class' => 'orchestra-form orchestra-form--wide'],
+            true
+        )
+            // Enter in a text field saves instead of pressing the first delete button.
+            . '<button type="submit" class="orchestra-default-submit" tabindex="-1" aria-hidden="true">'
+            . \esc_html__('Save', 'orchestra-library') . '</button>';
+    }
+
+    private static function closeForm(string $base): string
+    {
+        return '<div class="orchestra-actions">' . Form::submit(\__('Save', 'orchestra-library'), 'primary')
+            . Form::link($base, \__('Cancel', 'orchestra-library')) . '</div></form>';
     }
 
     private static function baseUrl(): string
     {
         return \remove_query_arg(
-            [self::PIECE_PARAMETER, self::QUERY_PARAMETER, self::ARCHIVED_PARAMETER, self::VIEW_PARAMETER],
+            [
+                self::PIECE_PARAMETER,
+                self::TAB_PARAMETER,
+                self::QUERY_PARAMETER,
+                self::ARCHIVED_PARAMETER,
+                self::VIEW_PARAMETER,
+            ],
             Redirect::currentUrl()
         );
     }

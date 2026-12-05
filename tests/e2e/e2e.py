@@ -135,9 +135,10 @@ library_page = int(wp_eval('echo wp_insert_post(["post_type" => "page", "post_st
 LIBRARY = f"/?page_id={library_page}"
 
 
-def piece_form(session, piece):
-    """The hidden fields of the piece editor on the library page."""
-    _, _, body = session.request(f"{LIBRARY}&orchestra_piece={piece}")
+def piece_form(session, piece, tab=None):
+    """The hidden fields of the piece editor on the library page (without the section, so saving
+    with them saves every section, as wp-admin does)."""
+    _, _, body = session.request(f"{LIBRARY}&orchestra_piece={piece}" + (f"&orchestra_piece_tab={tab}" if tab else ""))
     page = body.decode()
     return page, {key: field(page, key) for key in ["action", "_wpnonce", "piece", "redirect_to"]}
 
@@ -169,8 +170,9 @@ piece_id = int(wp_eval('echo (new WP_Query(["post_type" => "orchestra_piece", "t
                        ' "fields" => "ids"]))->posts[0] ?? 0;') or 0)
 check(status == 200 and piece_id > 0 and wp_eval(f"echo get_post_status({piece_id});") == "publish",
       "conductor creates a published piece")
-check("The piece has been saved." in body.decode() and f'name="piece" value="{piece_id}"' in body.decode(),
-      "the editor of the new piece opens after saving")
+check("The piece has been saved." in body.decode() and f'name="piece" value="{piece_id}"' in body.decode()
+      and field(body.decode(), "orchestra_library_section") == "parts",
+      "the editor of the new piece opens on the parts tab after saving")
 
 # 1a. Piece files have a display name, which is required and can be changed
 def piece_files(piece):
@@ -221,7 +223,8 @@ with zipfile.ZipFile(recordings, "w") as archive:
 midi = os.path.join(WORK, "rehearsal.mid")
 open(midi, "wb").write(b"MThd\x00\x00\x00\x06\x00\x00\x00\x01\x00\x60MTrk\x00\x00\x00\x04\x00\xff\x2f\x00")
 page, _ = piece_form(conductor, piece_id)
-check('accept=".pdf,.jpg,.jpeg,.png,.zip,.mid,.midi"' in page and 'accept=".pdf,.jpg,.jpeg,.png"' in page,
+parts_page, _ = piece_form(conductor, piece_id, "parts")
+check('accept=".pdf,.jpg,.jpeg,.png,.zip,.mid,.midi"' in page and 'accept=".pdf,.jpg,.jpeg,.png"' in parts_page,
       "piece files accept ZIP and MIDI, sheet music does not")
 _, _, body = save_piece(conductor, piece_id, {"orchestra_library_title": "Pirates of the Caribbean",
                                               "orchestra_library_composer": "Klaus Badelt",
@@ -298,6 +301,58 @@ check("The duration was not saved" in body.decode() and stored_duration() == "24
 save_piece(conductor, piece_id, duration_data("", ""))
 check(stored_duration() == "null" and len(parts_of(piece_id)) == 3, "empty fields remove the duration")
 
+# 1c. The editor has a tab for the piece (details and piece files) and one for the parts; each saves only its own fields
+page, form = piece_form(conductor, piece_id)
+parts_page, _ = piece_form(conductor, piece_id, "parts")
+check('class="orchestra-tabs"' in page and "orchestra_piece_tab=parts" in page
+      and field(page, "orchestra_library_section") == "piece" and "orchestra_new_piece_files" in page
+      and "orchestra_new_parts" not in page,
+      "the piece tab shows the details and piece files, but no parts")
+check(field(parts_page, "orchestra_library_section") == "parts" and "orchestra_new_parts" in parts_page
+      and "orchestra_new_piece_files" not in parts_page and "orchestra_library_title" not in parts_page,
+      "the parts tab shows the parts, but no details or piece files")
+score_id = json.loads(wp_eval(f'echo json_encode(array_map(fn($f) => $f->id,'
+                              f' Orchestra\\Library\\Plugin::instance()->library()->pieceFiles({piece_id})));'))[0]
+before = {"title": wp_eval(f"echo get_the_title({piece_id});"), "content": wp_eval(f"echo get_post_field('post_content', {piece_id});"),
+          "files": piece_files(piece_id)}
+parts = parts_of(piece_id)
+tab_data = {f"orchestra_parts[{p['id']}][note]": p["name"] for p in parts}
+_, _, body = conductor.request("/wp-admin/admin-post.php", data={
+    **form, "orchestra_library_section": "parts", **tab_data,
+    "orchestra_new_parts[0][note]": "Triangle",
+    "orchestra_part_order[]": [str(p["id"]) for p in parts] + ["new:0"],
+    "orchestra_delete_piece_file": str(score_id), f"orchestra_piece_file_names[{score_id}]": "Renamed",
+})
+check("The piece has been saved." in body.decode() and [p["name"] for p in parts_of(piece_id)][-1] == "Triangle",
+      "the parts tab saves the parts")
+check(wp_eval(f'echo get_post_meta({piece_id}, "orchestra_library_composer", true);') == "Klaus Badelt"
+      and wp_eval(f"echo get_the_title({piece_id});") == before["title"]
+      and wp_eval(f"echo get_post_field('post_content', {piece_id});") == before["content"]
+      and piece_files(piece_id) == before["files"],
+      "the parts tab leaves title, description, composer and piece files alone")
+triangle = parts_of(piece_id)[-1]["id"]
+conductor.request("/wp-admin/admin-post.php", data={**form, "orchestra_library_section": "piece",
+                                                     "orchestra_library_title": before["title"],
+                                                     "orchestra_library_description": before["content"],
+                                                     "orchestra_library_composer": "Hans Zimmer",
+                                                     "orchestra_delete_part": str(triangle)})
+check(wp_eval(f'echo get_post_meta({piece_id}, "orchestra_library_composer", true);') == "Hans Zimmer"
+      and len(parts_of(piece_id)) == 4,
+      "the piece tab saves the details and leaves the parts alone")
+conductor.request("/wp-admin/admin-post.php", data={**form, "orchestra_library_section": "parts",
+                                                     "orchestra_delete_part": str(triangle)})
+conductor.request("/wp-admin/admin-post.php", data={**form, "orchestra_library_section": "piece",
+                                                     "orchestra_library_title": before["title"],
+                                                     "orchestra_library_description": before["content"],
+                                                     "orchestra_library_composer": "Klaus Badelt"})
+check(len(parts_of(piece_id)) == 3 and piece_files(piece_id) == before["files"], "the test part is deleted again")
+new_form = piece_form(conductor, "new")[1]
+_, _, body = conductor.request("/wp-admin/admin-post.php", data={**new_form, "orchestra_library_section": "parts",
+                                                                 "orchestra_new_parts[0][note]": "Flute"})
+check("Save the piece before adding parts." in body.decode()
+      and int(wp_eval('echo count(get_posts(["post_type" => "orchestra_piece", "numberposts" => -1]));')) == 1,
+      "parts cannot be saved for a piece that does not exist yet")
+
 # 2. Duplicate names are rejected and nothing changes
 by_name = {p["name"]: p["id"] for p in parts}
 _, _, body = save_piece(conductor, piece_id, {
@@ -321,7 +376,7 @@ save_piece(conductor, piece_id, data, files=[(f"orchestra_part_file[{by_name['Ho
 parts = parts_of(piece_id)
 check([(p["name"], p["file"]) for p in parts] == [("Horn 2 in F", "horn2.pdf"), ("Horn 1", "horn1b.pdf")],
       f"rename, reorder, replace and delete applied: {parts}")
-page, _ = piece_form(conductor, piece_id)
+page, _ = piece_form(conductor, piece_id, "parts")
 check("data-orchestra-sortable" in page and page.count('data-orchestra-move="up"') >= 3
       and "data-orchestra-drag-handle" not in page and '[position]' not in page,
       "parts are reordered with move buttons, without order numbers")
@@ -332,7 +387,7 @@ check(len([f for f in os.listdir(directory) if re.fullmatch(r"[0-9a-f-]{36}", f)
       "replaced file was removed from storage")
 
 # 3b. Voices are built from an instrument, solo, a number and a free text
-page, _ = piece_form(conductor, "new")
+page, _ = piece_form(conductor, piece_id, "parts")
 options = re.findall(r'<option value="([1-9]\d*)"[^>]*>([^<]+)</option>', page.split('[instrument]', 1)[1].split("</select>", 1)[0])
 check([name for _, name in options] == ["Bass", "Gitarre", "Oktavgitarre", "Quartgitarre"],
       f"the instruments are offered alphabetically: {options}")
@@ -560,7 +615,7 @@ check("cannot be deleted" in body.decode() and len(parts_of(piece_id)) == 2, "de
 os.remove(os.path.join(mu, "blocker.php"))
 
 # Removing sheet music and deleting piece files with their buttons
-page, _ = piece_form(conductor, piece_id)
+page = piece_form(conductor, piece_id, "parts")[0] + piece_form(conductor, piece_id)[0]
 check('name="orchestra_remove_part_file"' in page and 'name="orchestra_delete_piece_file"' in page
       and "[remove_file]" not in page and "orchestra_delete_piece_files[]" not in page,
       "sheet music and piece files are removed with buttons, not checkboxes")

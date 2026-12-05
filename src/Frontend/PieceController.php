@@ -7,6 +7,7 @@ namespace Orchestra\Library\Frontend;
 use Orchestra\Core\Ui\Notices;
 use Orchestra\Core\Ui\Redirect;
 use Orchestra\Library\Capabilities;
+use Orchestra\Library\Piece\PieceForm;
 use Orchestra\Library\Piece\PieceFormHandler;
 use Orchestra\Library\Piece\PiecePostType;
 use WP_Post;
@@ -49,6 +50,38 @@ final class PieceController
 
         /** @var array<mixed> $input */
         $input = \wp_unslash($_POST);
+        // The parts tab has no title and description; parts need a saved piece.
+        if (($input[PieceForm::FIELD_SECTION] ?? '') === PieceForm::SECTION_PARTS) {
+            if ($pieceId === 0) {
+                Notices::error(\__('Save the piece before adding parts.', 'orchestra-library'));
+                Redirect::back();
+            }
+            $result = $pieceId;
+        } else {
+            $result = self::savePost($pieceId, $input);
+        }
+
+        $errors = $this->handler->save($result, $input, $_FILES);
+        Notices::errors($errors);
+        if ($errors === []) {
+            Notices::success(\__('The piece has been saved.', 'orchestra-library'));
+        }
+
+        // A new piece continues in its own editor, where parts are added next.
+        Redirect::back($pieceId === 0 ? [
+            LibraryShortcode::PIECE_PARAMETER => $result,
+            LibraryShortcode::TAB_PARAMETER => LibraryShortcode::TAB_PARTS,
+        ] : []);
+    }
+
+    /**
+     * Creates or updates the post with title and description.
+     *
+     * @param array<mixed> $input
+     * @return int The ID of the piece
+     */
+    private static function savePost(int $pieceId, array $input): int
+    {
         $title = \sanitize_text_field(\is_string($input[self::FIELD_TITLE] ?? null) ? $input[self::FIELD_TITLE] : '');
         if ($title === '') {
             Notices::error(\__('Please enter a title.', 'orchestra-library'));
@@ -65,13 +98,6 @@ final class PieceController
             Redirect::back();
         }
 
-        $errors = $this->handler->save($result, $input, $_FILES);
-        Notices::errors($errors);
-        if ($errors === []) {
-            Notices::success(\__('The piece has been saved.', 'orchestra-library'));
-        }
-
-        // A new piece continues in its own editor.
-        Redirect::back($pieceId === 0 ? [LibraryShortcode::PIECE_PARAMETER => $result] : []);
+        return $result;
     }
 }

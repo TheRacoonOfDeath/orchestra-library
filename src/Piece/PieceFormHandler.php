@@ -38,13 +38,37 @@ final class PieceFormHandler
     }
 
     /**
-     * The caller checks that the user may edit the piece.
+     * The caller checks that the user may edit the piece. Only the section named in
+     * {@see PieceForm::FIELD_SECTION} is saved; without it, every section.
      *
      * @param array<mixed> $input Unslashed form data
      * @param array<mixed> $uploads `$_FILES`
      * @return list<string> error messages; the rest is saved
      */
     public function save(int $pieceId, array $input, array $uploads): array
+    {
+        $section = self::string($input, PieceForm::FIELD_SECTION);
+        $errors = [];
+        if ($section !== PieceForm::SECTION_PARTS) {
+            $errors = $this->saveDetails($pieceId, $input);
+        }
+        if ($section !== PieceForm::SECTION_PIECE) {
+            $errors = [...$errors, ...$this->saveParts($pieceId, $input, $uploads)];
+        }
+        if ($section !== PieceForm::SECTION_PARTS && \current_user_can(Capabilities::SHEET_MUSIC_MANAGE)) {
+            $errors = [...$errors, ...$this->savePieceFiles($pieceId, $input, $uploads)];
+        }
+
+        return $errors;
+    }
+
+    /**
+     * Composer, archived flag and duration.
+     *
+     * @param array<mixed> $input
+     * @return list<string>
+     */
+    private function saveDetails(int $pieceId, array $input): array
     {
         $this->pieces->setComposer($pieceId, \sanitize_text_field(self::string($input, PieceForm::FIELD_COMPOSER)));
         $this->pieces->setArchived($pieceId, !empty($input[PieceForm::FIELD_ARCHIVED]));
@@ -64,11 +88,6 @@ final class PieceFormHandler
                 ),
                 Duration::MAX_MINUTES
             );
-        }
-
-        $errors = [...$errors, ...$this->saveParts($pieceId, $input, $uploads)];
-        if (\current_user_can(Capabilities::SHEET_MUSIC_MANAGE)) {
-            $errors = [...$errors, ...$this->savePieceFiles($pieceId, $input, $uploads)];
         }
 
         return $errors;

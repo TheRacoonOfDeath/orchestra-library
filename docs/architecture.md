@@ -60,6 +60,16 @@ Pirates of the Caribbean
 → Horn 1
 → Pirates_Horn1.pdf
 
+### Piece Editor
+
+The editor on the library page (`?orchestra_piece=ID`) has two tabs (`orchestra_piece_tab`, since
+0.14): **Piece** (title, composer, duration, archived, description, piece files) and **Parts**
+(parts with their sheet music). Each tab is its own form and posts `orchestra_library_section`
+(`piece` or `parts`); `PieceFormHandler` then saves only that section, so working on the parts
+cannot rename, replace or delete piece files by mistake. Switching tabs drops unsaved changes. A new
+piece shows only the Piece form and continues on the Parts tab after its first save. The wp-admin
+editor keeps its meta boxes in one form and posts no section, which saves every section.
+
 ---
 
 ## Domain Model
