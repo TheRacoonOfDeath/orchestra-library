@@ -16,7 +16,7 @@ Only call it from `plugins_loaded` or later, and only if orchestra-library is ac
 
 | Method | Returns |
 |--------|---------|
-| `piece(int $pieceId)` | `?Piece`: `id`, `title`, `composer`, `description`, `archived`, `published`, and since 0.13 `duration` (seconds, `null` if not known) |
+| `piece(int $pieceId)` | `?Piece`: `id`, `title`, `composer`, `description`, `archived`, `published`, since 0.13 `duration` (seconds, `null` if not known), and since 0.15 `created` (the day the piece was added, `Y-m-d` in the site's time zone, `null` if not known) |
 | `searchPieces(string $query = '', bool $includeArchived = false, int $limit = 100)` | `list<Piece>`: published pieces matching title, description or composer, ordered by title |
 | `part(int $partId)` | `?Part`: `id`, `pieceId`, `name` (the label of the voice, e.g. "Solo Gitarre 1 (tief)"), `description`, `position`, and since 0.5 `instrumentId` (0 for none), `solo`, `number` (0 for none), `note` |
 | `parts(int $pieceId)` | `list<Part>` ordered by position |
@@ -64,6 +64,21 @@ add_filter('orchestra_library_piece_delete_blockers', function (array $blockers,
 
 Same for parts, e.g. while members are assigned to the part. Blockers of a piece's parts also block
 deleting the piece.
+
+### `orchestra_library_archive_hints`
+
+Since 0.15: a hint next to a piece, e.g. that it has not been in a project for over a year
+(orchestra-projects 0.53). It is a "?" next to the piece's title in the list and in the editor whose
+text shows on hover or click (orchestra-core's `Html::hint()`).
+
+| Filter | Arguments | Returns |
+|--------|-----------|---------|
+| `orchestra_library_archive_hints` (`Piece\ArchiveHints::FILTER`) | `array<int, string> $hints, list<int> $pieceIds` | Piece ID => hint (plain text, escaped by orchestra-library), e.g. `Last played in a project on 12 May 2025 (Spring Concert). Consider archiving this piece.` |
+
+It is applied once per page, only for users with `orchestra_library_piece_edit`, and `$pieceIds`
+holds only the published pieces that are not archived. Hints for other pieces and empty hints are
+ignored; one hint per piece, so add to `$hints` instead of replacing it. Check your own capabilities
+before revealing data in a hint.
 
 ### `orchestra_library_allowed_file_types`
 

@@ -604,6 +604,24 @@ wp_eval(f'delete_post_meta({piece_id}, "orchestra_library_archived");')
 # 9. Deletion is blocked while other plugins refer to a part
 mu = os.path.join(WP_PATH, "wp-content/mu-plugins")
 os.makedirs(mu, exist_ok=True)
+
+# 8b. Archive hints given by other plugins (orchestra-projects) show for those who edit pieces
+open(os.path.join(mu, "archive-hint.php"), "w").write(
+    "<?php add_filter('orchestra_library_archive_hints', function ($h, $ids) {"
+    f" return in_array({piece_id}, $ids, true) ? $h + [{piece_id} => 'Consider archiving this piece.'] : $h; }}, 10, 2);"
+)
+page = conductor.request(LIBRARY)[2].decode()
+check("data-orchestra-hint" in page and "Consider archiving this piece." in page,
+      "those who edit pieces see the archive hint in the list")
+page = piece_form(conductor, piece_id)[0]
+check("Consider archiving this piece." in page, "the piece editor shows the archive hint next to the title")
+page = member.request(f"/?page_id={library_page}")[2].decode()
+check("Pirates" in page and "data-orchestra-hint" not in page, "members do not see archive hints")
+wp_eval(f'update_post_meta({piece_id}, "orchestra_library_archived", "1");')
+page = conductor.request(f"{LIBRARY}&orchestra_archived=1")[2].decode()
+check("Pirates" in page and "Consider archiving this piece." not in page, "archived pieces get no archive hint")
+wp_eval(f'delete_post_meta({piece_id}, "orchestra_library_archived");')
+os.remove(os.path.join(mu, "archive-hint.php"))
 open(os.path.join(mu, "blocker.php"), "w").write(
     "<?php add_filter('orchestra_library_part_delete_blockers', function ($b, $id) {"
     f" return $id === {by_name['Horn 1']} ? [...$b, 'Assigned in Spring Concert 2027.'] : $b; }}, 10, 2);"

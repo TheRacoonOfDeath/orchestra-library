@@ -11,8 +11,16 @@ function __(string $text, string $domain = 'default'): string
     return $text;
 }
 
+/**
+ * Callbacks that tests add per hook: `$GLOBALS['orchestra_library_test_filters'][$hookName][] = fn`.
+ */
 function apply_filters(string $hookName, mixed $value, mixed ...$args): mixed
 {
+    $filters = $GLOBALS['orchestra_library_test_filters'] ?? [];
+    foreach (\is_array($filters) && \is_array($filters[$hookName] ?? null) ? $filters[$hookName] : [] as $callback) {
+        $value = $callback($value, ...$args);
+    }
+
     return $value;
 }
 

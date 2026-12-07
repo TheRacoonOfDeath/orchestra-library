@@ -116,6 +116,20 @@ final class PieceRepository
             \get_post_meta($post->ID, PiecePostType::META_ARCHIVED, true) === '1',
             $post->post_status === 'publish',
             $duration,
+            self::created($post),
         );
+    }
+
+    /**
+     * The day the piece was added, in the site's time zone (Y-m-d).
+     */
+    private static function created(WP_Post $post): ?string
+    {
+        if ($post->post_date_gmt === '' || \str_starts_with($post->post_date_gmt, '0000')) {
+            return null;
+        }
+        $day = \get_date_from_gmt($post->post_date_gmt, 'Y-m-d');
+
+        return $day === '' ? null : $day;
     }
 }

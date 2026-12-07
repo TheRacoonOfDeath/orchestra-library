@@ -74,6 +74,16 @@ For those who may edit a piece, its whole card in the list opens the editor (sin
 of orchestra-core); the "parts" and "piece files" disclosures and the Download buttons
 of the card stay clickable on their own. Members have no piece page, so their cards open nothing.
 
+### Archive hints
+
+Since 0.15, a published piece that is not archived can have a **hint**, a "?" (`Html::hint()` of
+orchestra-core 0.23) whose text shows on hover or click, next to its title in the list and in the
+editor. Other plugins give the hints through the filter `orchestra_library_archive_hints` (see
+[api.md](api.md#orchestra_library_archive_hints)); orchestra-projects 0.53 says when a piece was last
+in a project's program, if that was over a year ago, and suggests archiving it. `Piece\ArchiveHints`
+asks only for users with `orchestra_library_piece_edit`, once per page. The library knows nothing
+about projects; nothing is stored.
+
 ---
 
 ## Domain Model

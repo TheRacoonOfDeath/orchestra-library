@@ -13,6 +13,7 @@ use Orchestra\Library\File\FileRepository;
 use Orchestra\Library\File\LibraryFile;
 use Orchestra\Library\Part\Part;
 use Orchestra\Library\Part\PartRepository;
+use Orchestra\Library\Piece\ArchiveHints;
 use Orchestra\Library\Piece\Duration;
 use Orchestra\Library\Piece\Piece;
 use Orchestra\Library\Piece\PieceForm;
@@ -44,6 +45,7 @@ final class LibraryShortcode
         private readonly FileRepository $files,
         private readonly PieceForm $form,
         private readonly InstrumentsView $instruments,
+        private readonly ArchiveHints $hints,
     ) {
     }
 
@@ -96,6 +98,7 @@ final class LibraryShortcode
             \array_merge([], ...\array_values($partsByPiece))
         ));
         $canDownload = \current_user_can(Capabilities::SHEET_MUSIC_DOWNLOAD);
+        $hints = $this->hints->for($pieces, $canEdit);
         $base = self::baseUrl();
 
         $html = '<div class="orchestra-toolbar"><form method="get" class="orchestra-actions" role="search" action="'
@@ -141,7 +144,8 @@ final class LibraryShortcode
             }
             $html .= '<article class="orchestra-card' . ($linked ? ' orchestra-card--linked' : '') . '">'
                 . '<div class="orchestra-toolbar"><h3 class="orchestra-card__title">' . $title . '</h3>'
-                . ($piece->archived ? Html::badge(\__('Archived', 'orchestra-library'), 'warning') : '') . '</div>';
+                . ($piece->archived ? Html::badge(\__('Archived', 'orchestra-library'), 'warning') : '')
+                . (isset($hints[$piece->id]) ? self::archiveHint($hints[$piece->id]) : '') . '</div>';
             $meta = \array_filter(
                 [$piece->composer, $piece->duration === null ? '' : Duration::format($piece->duration)],
                 static fn (string $value): bool => $value !== ''
@@ -211,11 +215,16 @@ final class LibraryShortcode
             return $back . Html::empty(\__('The piece does not exist.', 'orchestra-library'));
         }
 
-        $html = $back . '<h2>' . \esc_html($piece === null ? \__('New piece', 'orchestra-library') : $piece->title)
-            . '</h2>';
         if ($piece === null) {
-            return $html . $this->pieceTab(null, $base);
+            return $back . '<h2>' . \esc_html__('New piece', 'orchestra-library') . '</h2>'
+                . $this->pieceTab(null, $base);
         }
+
+        $hint = $this->hints->for([$piece], true)[$piece->id] ?? null;
+        $html = $back . ($hint === null
+            ? '<h2>' . \esc_html($piece->title) . '</h2>'
+            : '<div class="orchestra-toolbar"><h2>' . \esc_html($piece->title) . '</h2>'
+                . self::archiveHint($hint) . '</div>');
 
         // Parts and piece files are on separate tabs, so that working on one cannot touch the other.
         $tabs = [
@@ -306,6 +315,14 @@ final class LibraryShortcode
             ],
             Redirect::currentUrl()
         );
+    }
+
+    /**
+     * A "?" whose text explains the hint (orchestra-core 0.23), e.g. to archive the piece.
+     */
+    private static function archiveHint(string $hint): string
+    {
+        return Html::hint($hint, \__('Archive hint', 'orchestra-library'));
     }
 
     private static function downloadButton(LibraryFile $file): string

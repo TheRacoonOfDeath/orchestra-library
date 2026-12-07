@@ -21,12 +21,15 @@ Part of the Orchestra plugin suite. Requires the [orchestra-core](https://github
   piece) and **Parts** (the voices with their sheet music). Every part and every file
   of a piece has its own "Download" button; parts without a file say "No sheet music". The parts and
   the files of a piece are collapsed in its card ("12 parts", "2 piece files") and open with a click
+- With [orchestra-projects](https://github.com/TheRacoonOfDeath/orchestra-projects), a "?" next to
+  a piece that has not been in a project for over a year says when it last was and suggests
+  archiving it (only for conductors, organizers and librarians, in the list and in the editor)
 - Privacy (GDPR): no download logs and no record of who uploaded a file; a suggested text for the privacy policy in **Settings → Privacy**
 - An API for the other Orchestra plugins
 
 ## Installation
 
-1. Install and activate orchestra-core 0.19 or later (earlier versions cannot reorder parts).
+1. Install and activate orchestra-core 0.23 or later.
 2. Upload `orchestra-library-{VERSION}.zip` under **Plugins → Add New → Upload Plugin** and activate it.
 3. **On nginx**, protect the file storage, see [docs/security.md](docs/security.md).
 4. Create the Orchestra pages (**Create Orchestra pages** in wp-admin), or put `[orchestra_library]` on a page.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-library\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 17:31+0100\n"
+"POT-Creation-Date: 2026-12-07 21:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,8 +19,8 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: src/Admin/InstrumentsPage.php:35 src/Admin/InstrumentsPage.php:36
-#: src/Admin/InstrumentsPage.php:48 src/Frontend/LibraryShortcode.php:71
-#: src/Frontend/LibraryShortcode.php:118
+#: src/Admin/InstrumentsPage.php:48 src/Frontend/LibraryShortcode.php:73
+#: src/Frontend/LibraryShortcode.php:121
 msgid "Instruments"
 msgstr ""
 
@@ -36,20 +36,20 @@ msgstr ""
 msgid "Piece Files"
 msgstr ""
 
-#: src/Admin/PieceListColumns.php:38 src/Piece/PieceForm.php:71
+#: src/Admin/PieceListColumns.php:38 src/Piece/PieceForm.php:74
 msgid "Composer"
 msgstr ""
 
-#: src/Admin/PieceListColumns.php:39 src/Piece/PieceForm.php:91
+#: src/Admin/PieceListColumns.php:39 src/Piece/PieceForm.php:94
 msgid "Duration"
 msgstr ""
 
-#: src/Admin/PieceListColumns.php:40 src/Frontend/LibraryShortcode.php:221
+#: src/Admin/PieceListColumns.php:40 src/Frontend/LibraryShortcode.php:232
 msgid "Parts"
 msgstr ""
 
-#: src/Admin/PieceListColumns.php:41 src/Frontend/LibraryShortcode.php:142
-#: src/Piece/PieceForm.php:78
+#: src/Admin/PieceListColumns.php:41 src/Frontend/LibraryShortcode.php:147
+#: src/Piece/PieceForm.php:81
 msgid "Archived"
 msgstr ""
 
@@ -112,7 +112,7 @@ msgid "The instruments have been saved."
 msgstr ""
 
 #: src/Frontend/InstrumentsView.php:29 src/Frontend/InstrumentsView.php:141
-#: src/Piece/PieceForm.php:117 src/Piece/PieceForm.php:372
+#: src/Piece/PieceForm.php:120 src/Piece/PieceForm.php:379
 msgid "Instrument"
 msgstr ""
 
@@ -129,7 +129,7 @@ msgid ""
 msgstr ""
 
 #: src/Frontend/InstrumentsView.php:42 src/Frontend/InstrumentsView.php:76
-#: src/Frontend/LibraryShortcode.php:286 src/Frontend/LibraryShortcode.php:291
+#: src/Frontend/LibraryShortcode.php:297 src/Frontend/LibraryShortcode.php:302
 msgid "Save"
 msgstr ""
 
@@ -159,8 +159,8 @@ msgstr ""
 msgid "Short name of the new instrument"
 msgstr ""
 
-#: src/Frontend/InstrumentsView.php:95 src/Piece/PieceForm.php:142
-#: src/Piece/PieceForm.php:291 src/Piece/PieceForm.php:339
+#: src/Frontend/InstrumentsView.php:95 src/Piece/PieceForm.php:145
+#: src/Piece/PieceForm.php:295 src/Piece/PieceForm.php:346
 msgid "Remove"
 msgstr ""
 
@@ -176,8 +176,8 @@ msgid "Change these voices to another instrument first."
 msgstr ""
 
 #: src/Frontend/InstrumentsView.php:115 src/Frontend/InstrumentsView.php:125
-#: src/Piece/PieceForm.php:121 src/Piece/PieceForm.php:231
-#: src/Piece/PieceForm.php:256
+#: src/Piece/PieceForm.php:124 src/Piece/PieceForm.php:234
+#: src/Piece/PieceForm.php:259
 msgid "Delete"
 msgstr ""
 
@@ -193,106 +193,110 @@ msgstr ""
 msgid "Short name of %s"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:61
+#: src/Frontend/LibraryShortcode.php:63
 msgid "Please log in to see the library."
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:64
+#: src/Frontend/LibraryShortcode.php:66
 msgid "You are not allowed to see the library."
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:70 src/Frontend/LibraryShortcode.php:206
+#: src/Frontend/LibraryShortcode.php:72 src/Frontend/LibraryShortcode.php:212
 #: src/Piece/PiecePostType.php:32 src/Piece/PiecePostType.php:34
-#: src/Plugin.php:207
+#: src/Plugin.php:215
 msgid "Library"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:104
+#: src/Frontend/LibraryShortcode.php:107
 msgid "Search pieces"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:106
+#: src/Frontend/LibraryShortcode.php:109
 msgid "Title or composer"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:109
+#: src/Frontend/LibraryShortcode.php:112
 msgid "Search"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:112
+#: src/Frontend/LibraryShortcode.php:115
 msgid "Hide archived"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:113
+#: src/Frontend/LibraryShortcode.php:116
 msgid "Show archived"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:119 src/Frontend/LibraryShortcode.php:212
+#: src/Frontend/LibraryShortcode.php:122 src/Frontend/LibraryShortcode.php:219
 msgid "New piece"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:125
+#: src/Frontend/LibraryShortcode.php:128
 msgid "No pieces found. Try another title or composer."
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:127
+#: src/Frontend/LibraryShortcode.php:130
 msgid ""
 "The library is still empty. Pieces appear here once they have been added."
 msgstr ""
 
 #. translators: %d: number of parts
-#: src/Frontend/LibraryShortcode.php:155
+#: src/Frontend/LibraryShortcode.php:161
 #, php-format
 msgid "%d part"
 msgid_plural "%d parts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/LibraryShortcode.php:164
+#: src/Frontend/LibraryShortcode.php:170
 msgid "No sheet music"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:178
+#: src/Frontend/LibraryShortcode.php:184
 #, php-format
 msgid "%d piece file"
 msgid_plural "%d piece files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/LibraryShortcode.php:193
+#: src/Frontend/LibraryShortcode.php:199
 msgid ""
 "Only the first results are shown. Refine your search to find more pieces."
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:209
+#: src/Frontend/LibraryShortcode.php:215
 msgid "The piece does not exist."
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:220 src/Piece/PiecePostType.php:33
+#: src/Frontend/LibraryShortcode.php:231 src/Piece/PiecePostType.php:33
 msgid "Piece"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:244
+#: src/Frontend/LibraryShortcode.php:255
 msgid "Title"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:252
+#: src/Frontend/LibraryShortcode.php:263
 msgid "Description"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:258
+#: src/Frontend/LibraryShortcode.php:269
 msgid "Piece files"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:269
+#: src/Frontend/LibraryShortcode.php:280
 msgid "Parts and sheet music"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:292
+#: src/Frontend/LibraryShortcode.php:303
 msgid "Cancel"
 msgstr ""
 
-#: src/Frontend/LibraryShortcode.php:311 src/Piece/PieceForm.php:241
+#: src/Frontend/LibraryShortcode.php:325
+msgid "Archive hint"
+msgstr ""
+
+#: src/Frontend/LibraryShortcode.php:330 src/Piece/PieceForm.php:244
 msgid "Download"
 msgstr ""
 
@@ -367,67 +371,67 @@ msgstr ""
 msgid "Archive the piece instead."
 msgstr ""
 
-#: src/Piece/PieceForm.php:80
+#: src/Piece/PieceForm.php:83
 msgid ""
 "Archived pieces are hidden in the library and cannot be added to new "
 "projects."
 msgstr ""
 
-#: src/Piece/PieceForm.php:95
+#: src/Piece/PieceForm.php:98
 msgid "Minutes"
 msgstr ""
 
-#: src/Piece/PieceForm.php:96
+#: src/Piece/PieceForm.php:99
 msgid "min"
 msgstr ""
 
-#: src/Piece/PieceForm.php:100
+#: src/Piece/PieceForm.php:103
 msgid "Seconds"
 msgstr ""
 
-#: src/Piece/PieceForm.php:101
+#: src/Piece/PieceForm.php:104
 msgid "sec"
 msgstr ""
 
-#: src/Piece/PieceForm.php:103
+#: src/Piece/PieceForm.php:106
 msgid "How long the piece takes. Leave empty if not known."
 msgstr ""
 
-#: src/Piece/PieceForm.php:116 src/Piece/PieceForm.php:371
+#: src/Piece/PieceForm.php:119 src/Piece/PieceForm.php:378
 msgid "Solo"
 msgstr ""
 
-#: src/Piece/PieceForm.php:118 src/Piece/PieceForm.php:374
+#: src/Piece/PieceForm.php:121 src/Piece/PieceForm.php:381
 msgid "Number"
 msgstr ""
 
-#: src/Piece/PieceForm.php:119 src/Piece/PieceForm.php:377
+#: src/Piece/PieceForm.php:122 src/Piece/PieceForm.php:384
 msgid "Free text"
 msgstr ""
 
-#: src/Piece/PieceForm.php:120
+#: src/Piece/PieceForm.php:123
 msgid "Sheet music"
 msgstr ""
 
 #. translators: %s: part name
-#: src/Piece/PieceForm.php:138
+#: src/Piece/PieceForm.php:141
 #, php-format
 msgid "Remove the sheet music of \"%s\"?"
 msgstr ""
 
-#: src/Piece/PieceForm.php:150 src/Piece/PieceForm.php:336
+#: src/Piece/PieceForm.php:153 src/Piece/PieceForm.php:343
 msgid "Upload sheet music"
 msgstr ""
 
-#: src/Piece/PieceForm.php:151
+#: src/Piece/PieceForm.php:154
 msgid "Replace sheet music"
 msgstr ""
 
-#: src/Piece/PieceForm.php:174
+#: src/Piece/PieceForm.php:177
 msgid "+ Add part"
 msgstr ""
 
-#: src/Piece/PieceForm.php:175
+#: src/Piece/PieceForm.php:178
 msgid ""
 "Change the order with the arrow buttons. Every part has one sheet music "
 "file; uploading a new file replaces the old one. Missing instruments are "
@@ -435,58 +439,58 @@ msgid ""
 msgstr ""
 
 #. translators: %s: part name
-#: src/Piece/PieceForm.php:189
+#: src/Piece/PieceForm.php:192
 #, php-format
 msgid "Delete the part \"%s\" and its sheet music?"
 msgstr ""
 
-#: src/Piece/PieceForm.php:194
+#: src/Piece/PieceForm.php:197
 msgid "Delete part"
 msgstr ""
 
-#: src/Piece/PieceForm.php:220
+#: src/Piece/PieceForm.php:223
 msgid ""
 "Files for the whole piece, e.g. the full score, performance notes, a MIDI "
 "file or a ZIP archive. The name is shown in the library instead of the file "
 "name."
 msgstr ""
 
-#: src/Piece/PieceForm.php:229
+#: src/Piece/PieceForm.php:232
 msgid "Name"
 msgstr ""
 
-#: src/Piece/PieceForm.php:230
+#: src/Piece/PieceForm.php:233
 msgid "File"
 msgstr ""
 
 #. translators: %s: name of a piece file
-#: src/Piece/PieceForm.php:248
+#: src/Piece/PieceForm.php:251
 #, php-format
 msgid "Delete the file \"%s\"?"
 msgstr ""
 
-#: src/Piece/PieceForm.php:274
+#: src/Piece/PieceForm.php:277
 msgid "+ Add file"
 msgstr ""
 
-#: src/Piece/PieceForm.php:287
+#: src/Piece/PieceForm.php:290
 msgid "Upload piece file"
 msgstr ""
 
-#: src/Piece/PieceForm.php:302
+#: src/Piece/PieceForm.php:309
 msgid "e.g. Full score"
 msgstr ""
 
-#: src/Piece/PieceForm.php:303
+#: src/Piece/PieceForm.php:310
 msgid "Name of the piece file"
 msgstr ""
 
-#: src/Piece/PieceForm.php:327
+#: src/Piece/PieceForm.php:334
 msgid "New part"
 msgstr ""
 
 #. translators: 1: field, e.g. "Instrument", 2: part name
-#: src/Piece/PieceForm.php:354
+#: src/Piece/PieceForm.php:361
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
@@ -566,19 +570,19 @@ msgstr ""
 msgid "No pieces found in Trash."
 msgstr ""
 
-#: src/Plugin.php:190
+#: src/Plugin.php:198
 msgid "Sheet music and piece files"
 msgstr ""
 
-#: src/Plugin.php:210
+#: src/Plugin.php:218
 msgid "Pieces and sheet music; add and edit pieces."
 msgstr ""
 
-#: src/Plugin.php:211
+#: src/Plugin.php:219
 msgid "Pieces and sheet music."
 msgstr ""
 
-#: src/Plugin.php:223
+#: src/Plugin.php:231
 msgid "Orchestra Library requires Orchestra Core 0.17 or later to be active."
 msgstr ""
 

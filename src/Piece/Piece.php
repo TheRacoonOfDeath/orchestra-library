@@ -15,6 +15,8 @@ final class Piece
         public readonly bool $published,
         /** In seconds; null if not known. Since 0.13. */
         public readonly ?int $duration = null,
+        /** The day the piece was added (Y-m-d, site time zone); null if not known. Since 0.15. */
+        public readonly ?string $created = null,
     ) {
     }
 }

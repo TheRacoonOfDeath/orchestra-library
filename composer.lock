@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d2a184cd65851be48105c5e4d1e31de9",
+    "content-hash": "ed2fe5a058f38a4c3f26683bb8e6e1cd",
     "packages": [
         {
             "name": "yahnis-elsts/plugin-update-checker",
@@ -399,16 +399,16 @@
         },
         {
             "name": "orchestra/core",
-            "version": "v0.19.0",
+            "version": "v0.23.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/TheRacoonOfDeath/orchestra-core.git",
-                "reference": "bd898b48d8463acf87c396fdb7be6bc5d29c3442"
+                "reference": "0e0f1cd9f98bb5a76160d76d28b1da4215e79559"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/TheRacoonOfDeath/orchestra-core/zipball/bd898b48d8463acf87c396fdb7be6bc5d29c3442",
-                "reference": "bd898b48d8463acf87c396fdb7be6bc5d29c3442",
+                "url": "https://api.github.com/repos/TheRacoonOfDeath/orchestra-core/zipball/0e0f1cd9f98bb5a76160d76d28b1da4215e79559",
+                "reference": "0e0f1cd9f98bb5a76160d76d28b1da4215e79559",
                 "shasum": ""
             },
             "require": {
@@ -457,10 +457,10 @@
             ],
             "description": "Core plugin providing shared infrastructure for the Orchestra plugin suite.",
             "support": {
-                "source": "https://github.com/TheRacoonOfDeath/orchestra-core/tree/v0.19.0",
+                "source": "https://github.com/TheRacoonOfDeath/orchestra-core/tree/v0.23.0",
                 "issues": "https://github.com/TheRacoonOfDeath/orchestra-core/issues"
             },
-            "time": "2026-11-16T12:53:54+00:00"
+            "time": "2026-12-07T15:13:21+00:00"
         },
         {
             "name": "phar-io/manifest",

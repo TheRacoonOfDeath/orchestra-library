@@ -29,6 +29,7 @@ use Orchestra\Library\Part\Instruments;
 use Orchestra\Library\Part\PartRepository;
 use Orchestra\Library\Part\PartService;
 use Orchestra\Library\Part\VoiceMigration;
+use Orchestra\Library\Piece\ArchiveHints;
 use Orchestra\Library\Piece\DeletionGuard;
 use Orchestra\Library\Piece\PieceForm;
 use Orchestra\Library\Piece\PieceFormHandler;
@@ -164,7 +165,14 @@ final class Plugin
             $this->instruments
         );
         $instrumentsView = new InstrumentsView($this->instruments, $this->parts);
-        (new LibraryShortcode($this->pieces, $this->parts, $this->files, $form, $instrumentsView))->register();
+        (new LibraryShortcode(
+            $this->pieces,
+            $this->parts,
+            $this->files,
+            $form,
+            $instrumentsView,
+            new ArchiveHints()
+        ))->register();
         (new PieceController($handler))->register();
         (new InstrumentsController($this->instruments, $this->parts))->register();
         \add_action(Menu::REGISTER_ACTION, [self::class, 'registerMenuItem']);
