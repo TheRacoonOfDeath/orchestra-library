@@ -186,6 +186,9 @@ check(piece_files(piece_id) == [["Gesamtpartitur Märchen", "Partitur-Marchen.pd
 page, _ = piece_form(conductor, piece_id)
 check('value="Gesamtpartitur Märchen"' in page and "Partitur-Marchen.pdf" not in page and "+ Add file" in page,
       "the editor shows the display name instead of the file name")
+check(re.search(r'name="orchestra_new_piece_files\[0\]"[^>]*data-orchestra-required-together', page) is not None
+      and re.search(r'name="orchestra_new_piece_file\[0\]"[^>]*data-orchestra-required-together', page) is not None,
+      "the browser requires the name and the file of a new piece file together")
 _, _, body = save_piece(conductor, piece_id, {"orchestra_library_title": "Pirates of the Caribbean",
                                               "orchestra_library_composer": "Klaus Badelt"},
                         files=[("orchestra_new_piece_file[0]", horn2)])

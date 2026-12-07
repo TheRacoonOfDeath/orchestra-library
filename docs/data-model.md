@@ -84,7 +84,10 @@ The files themselves are stored in a private directory, see [security.md](securi
 Piece files have a **display name** (since 0.9), entered next to the file in the piece editor and
 listed in the library with a "Download" button, like the parts. It is required, at most 191
 characters, and can be changed in the editor; emptying it keeps the old name. A new file without a
-name is not uploaded, and a name without a file is reported. Piece files are listed by display
+name is not uploaded, and a name without a file is reported. Since 0.14.2 the browser asks for
+the missing name or file before sending (`data-orchestra-required-together` of orchestra-core 0.22
+or later), because a chosen file cannot be refilled after the server's answer; the server keeps
+checking it. Piece files are listed by display
 name, and download as the display name with the original extension (`LibraryFile::downloadName()`,
 e.g. "Full score.pdf"). The migration to schema version 3 gave existing piece files their file name
 without the extension.

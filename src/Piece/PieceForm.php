@@ -43,6 +43,9 @@ final class PieceForm
     /** The display names of new piece files, by row key; the files are in {@see FIELD_NEW_PIECE_FILE}. */
     public const FIELD_NEW_PIECE_FILES = 'orchestra_new_piece_files';
     public const FIELD_NEW_PIECE_FILE = 'orchestra_new_piece_file';
+
+    /** orchestra-ui.js (orchestra-core 0.22 or later) requires the marked fields of a row together. */
+    private const REQUIRED_TOGETHER = 'data-orchestra-required-together';
     public const FIELD_DELETE_PIECE_FILES = 'orchestra_delete_piece_files';
     /** The remove button of a part's sheet music submits the part's ID in this field. */
     public const FIELD_REMOVE_PART_FILE = 'orchestra_remove_part_file';
@@ -285,6 +288,7 @@ final class PieceForm
             self::fileInput(
                 self::FIELD_NEW_PIECE_FILE . '[' . $key . ']',
                 \__('Upload piece file', 'orchestra-library'),
+                true,
                 true
             ),
             '<button type="button" class="orchestra-button orchestra-button--small" data-orchestra-remove-row>'
@@ -293,12 +297,15 @@ final class PieceForm
     }
 
     /**
-     * New rows may stay empty, so only the names of existing files are required in the browser.
+     * Names of existing files are required. A new row may stay empty, but its name and file are
+     * required together, so the browser asks for the missing one before a chosen file is lost to
+     * the server's error.
      */
     private static function displayNameInput(string $name, string $value, bool $required): string
     {
         return '<input type="text" name="' . \esc_attr($name) . '" value="' . \esc_attr($value) . '" maxlength="'
-            . LibraryFile::MAX_DISPLAY_NAME_LENGTH . '"' . ($required ? ' required' : '')
+            . LibraryFile::MAX_DISPLAY_NAME_LENGTH . '"'
+            . ($required ? ' required' : ' ' . self::REQUIRED_TOGETHER)
             . ' placeholder="' . \esc_attr__('e.g. Full score', 'orchestra-library') . '" aria-label="'
             . \esc_attr__('Name of the piece file', 'orchestra-library') . '">';
     }
@@ -400,10 +407,15 @@ final class PieceForm
         return Form::hidden(self::FIELD_PART_ORDER . '[]', $key) . Html::moveButtons($name);
     }
 
-    private static function fileInput(string $name, string $label, bool $pieceFile = false): string
-    {
+    private static function fileInput(
+        string $name,
+        string $label,
+        bool $pieceFile = false,
+        bool $requiredTogether = false,
+    ): string {
         return '<input type="file" name="' . \esc_attr($name) . '" accept="'
             . \esc_attr(UploadValidator::acceptAttribute($pieceFile))
-            . '" aria-label="' . \esc_attr($label) . '">';
+            . '" aria-label="' . \esc_attr($label) . '"'
+            . ($requiredTogether ? ' ' . self::REQUIRED_TOGETHER : '') . '>';
     }
 }
