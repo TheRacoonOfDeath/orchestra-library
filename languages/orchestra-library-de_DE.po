@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-library\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 21:11+0100\n"
+"POT-Creation-Date: 2026-12-14 22:54+0100\n"
 "PO-Revision-Date: 2026-10-16 00:00+0000\n"
 "Last-Translator: Julian Nickerl\n"
 "Language-Team: German\n"
@@ -14,8 +14,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: src/Admin/InstrumentsPage.php:35 src/Admin/InstrumentsPage.php:36
-#: src/Admin/InstrumentsPage.php:48 src/Frontend/LibraryShortcode.php:73
-#: src/Frontend/LibraryShortcode.php:121
+#: src/Admin/InstrumentsPage.php:48 src/Frontend/LibraryShortcode.php:77
+#: src/Frontend/LibraryShortcode.php:125
 msgid "Instruments"
 msgstr "Instrumente"
 
@@ -39,11 +39,11 @@ msgstr "Komponist"
 msgid "Duration"
 msgstr "Dauer"
 
-#: src/Admin/PieceListColumns.php:40 src/Frontend/LibraryShortcode.php:232
+#: src/Admin/PieceListColumns.php:40 src/Frontend/LibraryShortcode.php:238
 msgid "Parts"
 msgstr "Stimmen"
 
-#: src/Admin/PieceListColumns.php:41 src/Frontend/LibraryShortcode.php:147
+#: src/Admin/PieceListColumns.php:41 src/Frontend/LibraryShortcode.php:151
 #: src/Piece/PieceForm.php:81
 msgid "Archived"
 msgstr "Archiviert"
@@ -130,7 +130,7 @@ msgstr ""
 "Platz ist, z. B. im Sitzplan; ohne Kurznamen wird der Name angezeigt."
 
 #: src/Frontend/InstrumentsView.php:42 src/Frontend/InstrumentsView.php:76
-#: src/Frontend/LibraryShortcode.php:297 src/Frontend/LibraryShortcode.php:302
+#: src/Frontend/LibraryShortcode.php:306 src/Frontend/LibraryShortcode.php:311
 msgid "Save"
 msgstr "Speichern"
 
@@ -196,49 +196,49 @@ msgstr "Das Instrument „%s“ löschen?"
 msgid "Short name of %s"
 msgstr "Kurzname von %s"
 
-#: src/Frontend/LibraryShortcode.php:63
+#: src/Frontend/LibraryShortcode.php:67
 msgid "Please log in to see the library."
 msgstr "Bitte logge dich ein, um die Notenbibliothek zu sehen."
 
-#: src/Frontend/LibraryShortcode.php:66
+#: src/Frontend/LibraryShortcode.php:70
 msgid "You are not allowed to see the library."
 msgstr "Du darfst die Notenbibliothek nicht sehen."
 
-#: src/Frontend/LibraryShortcode.php:72 src/Frontend/LibraryShortcode.php:212
+#: src/Frontend/LibraryShortcode.php:76 src/Frontend/LibraryShortcode.php:218
 #: src/Piece/PiecePostType.php:32 src/Piece/PiecePostType.php:34
-#: src/Plugin.php:215
+#: src/Plugin.php:218
 msgid "Library"
 msgstr "Notenbibliothek"
 
-#: src/Frontend/LibraryShortcode.php:107
+#: src/Frontend/LibraryShortcode.php:111
 msgid "Search pieces"
 msgstr "Stücke suchen"
 
-#: src/Frontend/LibraryShortcode.php:109
+#: src/Frontend/LibraryShortcode.php:113
 msgid "Title or composer"
 msgstr "Titel oder Komponist"
 
-#: src/Frontend/LibraryShortcode.php:112
+#: src/Frontend/LibraryShortcode.php:116
 msgid "Search"
 msgstr "Suchen"
 
-#: src/Frontend/LibraryShortcode.php:115
+#: src/Frontend/LibraryShortcode.php:119
 msgid "Hide archived"
 msgstr "Archivierte ausblenden"
 
-#: src/Frontend/LibraryShortcode.php:116
+#: src/Frontend/LibraryShortcode.php:120
 msgid "Show archived"
 msgstr "Archivierte anzeigen"
 
-#: src/Frontend/LibraryShortcode.php:122 src/Frontend/LibraryShortcode.php:219
+#: src/Frontend/LibraryShortcode.php:126 src/Frontend/LibraryShortcode.php:225
 msgid "New piece"
 msgstr "Neues Stück"
 
-#: src/Frontend/LibraryShortcode.php:128
+#: src/Frontend/LibraryShortcode.php:132
 msgid "No pieces found. Try another title or composer."
 msgstr "Keine Stücke gefunden. Versuche einen anderen Titel oder Komponisten."
 
-#: src/Frontend/LibraryShortcode.php:130
+#: src/Frontend/LibraryShortcode.php:134
 msgid ""
 "The library is still empty. Pieces appear here once they have been added."
 msgstr ""
@@ -246,64 +246,64 @@ msgstr ""
 "angelegt wurden."
 
 #. translators: %d: number of parts
-#: src/Frontend/LibraryShortcode.php:161
+#: src/Frontend/LibraryShortcode.php:165
 #, php-format
 msgid "%d part"
 msgid_plural "%d parts"
 msgstr[0] "%d Stimme"
 msgstr[1] "%d Stimmen"
 
-#: src/Frontend/LibraryShortcode.php:170
+#: src/Frontend/LibraryShortcode.php:174
 msgid "No sheet music"
 msgstr "Keine Noten"
 
-#: src/Frontend/LibraryShortcode.php:184
+#: src/Frontend/LibraryShortcode.php:188
 #, php-format
 msgid "%d piece file"
 msgid_plural "%d piece files"
 msgstr[0] "%d Datei zum Stück"
 msgstr[1] "%d Dateien zum Stück"
 
-#: src/Frontend/LibraryShortcode.php:199
+#: src/Frontend/LibraryShortcode.php:203
 msgid ""
 "Only the first results are shown. Refine your search to find more pieces."
 msgstr ""
 "Es werden nur die ersten Ergebnisse angezeigt. Verfeinere deine Suche, um "
 "weitere Stücke zu finden."
 
-#: src/Frontend/LibraryShortcode.php:215
+#: src/Frontend/LibraryShortcode.php:221
 msgid "The piece does not exist."
 msgstr "Das Stück existiert nicht."
 
-#: src/Frontend/LibraryShortcode.php:231 src/Piece/PiecePostType.php:33
+#: src/Frontend/LibraryShortcode.php:237 src/Piece/PiecePostType.php:33
 msgid "Piece"
 msgstr "Stück"
 
-#: src/Frontend/LibraryShortcode.php:255
+#: src/Frontend/LibraryShortcode.php:264
 msgid "Title"
 msgstr "Titel"
 
-#: src/Frontend/LibraryShortcode.php:263
+#: src/Frontend/LibraryShortcode.php:272
 msgid "Description"
 msgstr "Beschreibung"
 
-#: src/Frontend/LibraryShortcode.php:269
+#: src/Frontend/LibraryShortcode.php:278
 msgid "Piece files"
 msgstr "Dateien zum Stück"
 
-#: src/Frontend/LibraryShortcode.php:280
+#: src/Frontend/LibraryShortcode.php:289
 msgid "Parts and sheet music"
 msgstr "Stimmen und Noten"
 
-#: src/Frontend/LibraryShortcode.php:303
+#: src/Frontend/LibraryShortcode.php:312
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: src/Frontend/LibraryShortcode.php:325
+#: src/Frontend/LibraryShortcode.php:357
 msgid "Archive hint"
 msgstr "Hinweis zum Archivieren"
 
-#: src/Frontend/LibraryShortcode.php:330 src/Piece/PieceForm.php:244
+#: src/Frontend/LibraryShortcode.php:362 src/Piece/PieceForm.php:244
 msgid "Download"
 msgstr "Herunterladen"
 
@@ -589,21 +589,21 @@ msgstr "Keine Stücke gefunden."
 msgid "No pieces found in Trash."
 msgstr "Keine Stücke im Papierkorb gefunden."
 
-#: src/Plugin.php:198
+#: src/Plugin.php:201
 msgid "Sheet music and piece files"
 msgstr "Noten und Dateien zu Stücken"
 
-#: src/Plugin.php:218
+#: src/Plugin.php:221
 msgid "Pieces and sheet music; add and edit pieces."
 msgstr "Stücke und Noten; Stücke anlegen und bearbeiten."
 
-#: src/Plugin.php:219
+#: src/Plugin.php:222
 msgid "Pieces and sheet music."
 msgstr "Stücke und Noten."
 
-#: src/Plugin.php:231
-msgid "Orchestra Library requires Orchestra Core 0.17 or later to be active."
-msgstr "Orchestra Library benötigt ein aktives Orchestra Core ab Version 0.17."
+#: src/Plugin.php:234
+msgid "Orchestra Library requires Orchestra Core 0.24 or later to be active."
+msgstr "Orchestra Library braucht Orchestra Core 0.24 oder neuer, und es muss aktiviert sein."
 
 #: src/Privacy/Privacy.php:58
 msgid ""
@@ -688,6 +688,11 @@ msgstr "Orchester-Notenbibliothek"
 
 #~ msgid "New part, e.g. Horn 1"
 #~ msgstr "Neue Stimme, z. B. Horn 1"
+
+#~ msgid ""
+#~ "Orchestra Library requires Orchestra Core 0.17 or later to be active."
+#~ msgstr ""
+#~ "Orchestra Library benötigt ein aktives Orchestra Core ab Version 0.17."
 
 #~ msgid "Orchestra Library requires Orchestra Core 0.4 or later to be active."
 #~ msgstr ""

@@ -5,10 +5,9 @@ declare(strict_types=1);
 namespace Orchestra\Library;
 
 use LogicException;
-use Orchestra\Core\Authorization\CapabilityRegistry;
-use Orchestra\Core\Authorization\Roles;
+use Orchestra\Core\Dependencies;
+use Orchestra\Core\Plugin as CorePlugin;
 use Orchestra\Core\Files\PrivateDirectoryCheck;
-use Orchestra\Core\Ui\Html;
 use Orchestra\Core\Ui\Menu;
 use Orchestra\Core\Ui\MenuItem;
 use Orchestra\Library\Admin\InstrumentsPage;
@@ -41,6 +40,12 @@ use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Plugin
 {
+    /** The version in the plugin header, checked by orchestra-core's {@see Dependencies}. */
+    public const VERSION = '0.16.0';
+
+    /** Plugins and minimum versions without which this plugin stays switched off. */
+    public const REQUIRES = [CorePlugin::class => '0.24.0'];
+
     /**
      * Update metadata, attached to every GitHub release by build-plugin.sh. This download link
      * always points to the latest release and, unlike the GitHub API, has no rate limit for
@@ -127,13 +132,11 @@ final class Plugin
      */
     public function registerFeatures(): void
     {
-        // The shared UI exists since orchestra-core 0.4, the librarian role since 0.17.
-        if (
-            !\class_exists(CapabilityRegistry::class)
-            || !\class_exists(Html::class)
-            || !\defined(Roles::class . '::LIBRARIAN')
-        ) {
+        if (!\class_exists(Dependencies::class)) { // orchestra-core older than 0.24
             \add_action('admin_notices', [$this, 'renderMissingCoreNotice']);
+            return;
+        }
+        if (!Dependencies::check(self::class, [LibraryShortcode::TAG])) {
             return;
         }
 
@@ -228,7 +231,7 @@ final class Plugin
     public function renderMissingCoreNotice(): void
     {
         echo '<div class="notice notice-error"><p>'
-            . \esc_html__('Orchestra Library requires Orchestra Core 0.17 or later to be active.', 'orchestra-library')
+            . \esc_html__('Orchestra Library requires Orchestra Core 0.24 or later to be active.', 'orchestra-library')
             . '</p></div>';
     }
 

@@ -30,7 +30,7 @@ Part of the Orchestra plugin suite. Requires the [orchestra-core](https://github
 
 ## Installation
 
-1. Install and activate orchestra-core 0.23 or later.
+1. Install and activate orchestra-core 0.24 or later.
 2. Upload `orchestra-library-{VERSION}.zip` under **Plugins → Add New → Upload Plugin** and activate it.
 3. **On nginx**, protect the file storage, see [docs/security.md](docs/security.md).
 4. Create the Orchestra pages (**Create Orchestra pages** in wp-admin), or put `[orchestra_library]` on a page.
