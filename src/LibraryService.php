@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Orchestra\Library;
 
+use Orchestra\Core\Ui\Pages;
 use Orchestra\Library\Download\DownloadController;
 use Orchestra\Library\File\FileRepository;
 use Orchestra\Library\File\LibraryFile;
+use Orchestra\Library\Frontend\LibraryShortcode;
 use Orchestra\Library\Part\Instrument;
 use Orchestra\Library\Part\Instruments;
 use Orchestra\Library\Part\Part;
@@ -44,6 +46,29 @@ final class LibraryService
     public function searchPieces(string $query = '', bool $includeArchived = false, int $limit = 100): array
     {
         return $this->pieces->search($query, $includeArchived, $limit);
+    }
+
+    /**
+     * Since 0.16: the URL of the piece's editor on the library page, or null if no published page
+     * contains `[orchestra_library]`. With a back URL (of this site), the editor's back link and
+     * "Cancel" lead there instead of to the library, labelled with the back label. Show it only to
+     * users with {@see Capabilities::PIECE_EDIT}.
+     */
+    public function pieceEditUrl(int $pieceId, string $backUrl = '', string $backLabel = ''): ?string
+    {
+        $page = Pages::url(LibraryShortcode::TAG);
+        if ($page === null) {
+            return null;
+        }
+        $args = [LibraryShortcode::PIECE_PARAMETER => (string) $pieceId];
+        if ($backUrl !== '') {
+            $args[LibraryShortcode::BACK_PARAMETER] = $backUrl;
+            if ($backLabel !== '') {
+                $args[LibraryShortcode::BACK_LABEL_PARAMETER] = $backLabel;
+            }
+        }
+
+        return \add_query_arg(\array_map('rawurlencode', $args), $page);
     }
 
     public function part(int $partId): ?Part

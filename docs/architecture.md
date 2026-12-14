@@ -74,6 +74,13 @@ For those who may edit a piece, its whole card in the list opens the editor (sin
 of orchestra-core); the "parts" and "piece files" disclosures and the Download buttons
 of the card stay clickable on their own. Members have no piece page, so their cards open nothing.
 
+Since 0.16, other plugins open the editor with a back link (`LibraryService::pieceEditUrl()`, e.g. from
+the program of a project): `orchestra_back` (a URL) and `orchestra_back_label` (its text). The
+editor's back link and "Cancel" then lead there instead of to the library. The URL must point to
+this site (`wp_validate_redirect()`), otherwise the editor ignores both. Both are kept on the tab
+links and after saving, because the forms return to the current URL; the library list and "New
+piece" drop them.
+
 ### Archive hints
 
 Since 0.15, a published piece that is not archived can have a **hint**, a "?" (`Html::hint()` of

@@ -34,6 +34,10 @@ final class LibraryShortcode
     public const TAB_PARAMETER = 'orchestra_piece_tab';
     public const TAB_PIECE = 'piece';
     public const TAB_PARTS = 'parts';
+    /** Since 0.16: where the back link of the piece editor leads instead of the library (same site only). */
+    public const BACK_PARAMETER = 'orchestra_back';
+    /** Since 0.16: the text of that back link, e.g. the title of a project. */
+    public const BACK_LABEL_PARAMETER = 'orchestra_back_label';
 
     private const QUERY_PARAMETER = 'orchestra_q';
     private const ARCHIVED_PARAMETER = 'orchestra_archived';
@@ -208,8 +212,10 @@ final class LibraryShortcode
     {
         $piece = $pieceId > 0 ? $this->pieces->find($pieceId) : null;
         $base = self::baseUrl();
-        $back = '<p class="orchestra-back"><a href="' . \esc_url($base) . '">&larr; '
-            . \esc_html__('Library', 'orchestra-library')
+        $return = self::returnArgs();
+        $backUrl = $return[self::BACK_PARAMETER] ?? $base;
+        $back = '<p class="orchestra-back"><a href="' . \esc_url($backUrl) . '">&larr; '
+            . \esc_html($return[self::BACK_LABEL_PARAMETER] ?? \__('Library', 'orchestra-library'))
             . '</a></p>';
         if ($pieceId > 0 && ($piece === null || !\current_user_can('edit_post', $pieceId))) {
             return $back . Html::empty(\__('The piece does not exist.', 'orchestra-library'));
@@ -217,7 +223,7 @@ final class LibraryShortcode
 
         if ($piece === null) {
             return $back . '<h2>' . \esc_html__('New piece', 'orchestra-library') . '</h2>'
-                . $this->pieceTab(null, $base);
+                . $this->pieceTab(null, $backUrl);
         }
 
         $hint = $this->hints->for([$piece], true)[$piece->id] ?? null;
@@ -234,17 +240,20 @@ final class LibraryShortcode
         $tab = \is_string($_GET[self::TAB_PARAMETER] ?? null) ? $_GET[self::TAB_PARAMETER] : '';
         $tab = isset($tabs[$tab]) ? $tab : self::TAB_PIECE;
         $html .= Html::tabs($tabs, $tab, static fn (string $key): string => \add_query_arg(
-            [self::PIECE_PARAMETER => $piece->id, self::TAB_PARAMETER => $key],
+            \array_map('rawurlencode', [self::PIECE_PARAMETER => (string) $piece->id, self::TAB_PARAMETER => $key]
+                + $return),
             $base
         ));
 
-        return $html . ($tab === self::TAB_PARTS ? $this->partsTab($piece, $base) : $this->pieceTab($piece, $base));
+        return $html . ($tab === self::TAB_PARTS
+            ? $this->partsTab($piece, $backUrl)
+            : $this->pieceTab($piece, $backUrl));
     }
 
     /**
      * Title, details, description and piece files.
      */
-    private function pieceTab(?Piece $piece, string $base): string
+    private function pieceTab(?Piece $piece, string $cancelUrl): string
     {
         $post = $piece === null ? null : \get_post($piece->id);
 
@@ -268,19 +277,19 @@ final class LibraryShortcode
             . '</div>'
             . '<section class="orchestra-stack"><h3>' . \esc_html__('Piece files', 'orchestra-library') . '</h3>'
             . $this->form->pieceFiles($piece->id ?? 0) . '</section>'
-            . self::closeForm($base);
+            . self::closeForm($cancelUrl);
     }
 
     /**
      * The parts with their sheet music.
      */
-    private function partsTab(Piece $piece, string $base): string
+    private function partsTab(Piece $piece, string $cancelUrl): string
     {
         return self::openForm($piece->id, PieceForm::SECTION_PARTS)
             . '<section class="orchestra-stack"><h3>' . \esc_html__('Parts and sheet music', 'orchestra-library')
             . '</h3>'
             . $this->form->parts($piece->id) . '</section>'
-            . self::closeForm($base);
+            . self::closeForm($cancelUrl);
     }
 
     private static function openForm(int $pieceId, string $section): string
@@ -297,10 +306,10 @@ final class LibraryShortcode
             . \esc_html__('Save', 'orchestra-library') . '</button>';
     }
 
-    private static function closeForm(string $base): string
+    private static function closeForm(string $cancelUrl): string
     {
         return '<div class="orchestra-actions">' . Form::submit(\__('Save', 'orchestra-library'), 'primary')
-            . Form::link($base, \__('Cancel', 'orchestra-library')) . '</div></form>';
+            . Form::link($cancelUrl, \__('Cancel', 'orchestra-library')) . '</div></form>';
     }
 
     private static function baseUrl(): string
@@ -312,9 +321,32 @@ final class LibraryShortcode
                 self::QUERY_PARAMETER,
                 self::ARCHIVED_PARAMETER,
                 self::VIEW_PARAMETER,
+                self::BACK_PARAMETER,
+                self::BACK_LABEL_PARAMETER,
             ],
             Redirect::currentUrl()
         );
+    }
+
+    /**
+     * The back link the editor was opened with (e.g. from the program of a project), kept on its
+     * tabs: {@see BACK_PARAMETER} if it points to this site, and its {@see BACK_LABEL_PARAMETER}.
+     *
+     * @return array<string, string>
+     */
+    private static function returnArgs(): array
+    {
+        $url = \is_string($_GET[self::BACK_PARAMETER] ?? null)
+            ? \wp_validate_redirect(\wp_unslash($_GET[self::BACK_PARAMETER]), '')
+            : '';
+        if ($url === '') {
+            return [];
+        }
+        $label = \is_string($_GET[self::BACK_LABEL_PARAMETER] ?? null)
+            ? \sanitize_text_field(\wp_unslash($_GET[self::BACK_LABEL_PARAMETER]))
+            : '';
+
+        return [self::BACK_PARAMETER => $url] + ($label === '' ? [] : [self::BACK_LABEL_PARAMETER => $label]);
     }
 
     /**

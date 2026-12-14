@@ -27,6 +27,7 @@ Only call it from `plugins_loaded` or later, and only if orchestra-library is ac
 | `pieceFiles(int $pieceId)` | `list<LibraryFile>` of the piece itself (score, notes, …) |
 | `downloadUrl(LibraryFile $file)` | URL that downloads the file |
 | `bundleDownloadUrl(list<int> $partIds, string $archiveName)` | URL that downloads the sheet music of the parts as one zip |
+| `pieceEditUrl(int $pieceId, string $backUrl = '', string $backLabel = '')` | Since 0.16: URL of the piece's editor on the library page, or `null` if no published page contains `[orchestra_library]`. With a back URL of this site, the editor's back link and "Cancel" lead there instead of to the library, with the back label as text (e.g. the project title). Show it only to users with `orchestra_library_piece_edit`. orchestra-projects links the titles of a program to it. |
 
 Download URLs check the permissions of the user who opens them, so they can be shown to anyone.
 Piece files have a `displayName` (since 0.9) to show instead of `originalName`.

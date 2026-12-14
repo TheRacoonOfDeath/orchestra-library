@@ -358,6 +358,35 @@ check("Save the piece before adding parts." in body.decode()
       and int(wp_eval('echo count(get_posts(["post_type" => "orchestra_piece", "numberposts" => -1]));')) == 1,
       "parts cannot be saved for a piece that does not exist yet")
 
+# 1d. Other plugins open the editor with a back link (orchestra-projects 0.54: from the program of a project)
+def back_link(page):
+    match = re.search(r'<p class="orchestra-back"><a href="([^"]*)">&larr; ([^<]*)</a>', page)
+    return (html.unescape(match.group(1)), html.unescape(match.group(2))) if match else None
+
+
+back = f"{BASE}/?page_id=1&orchestra_tab=program"
+edit_url = wp_eval(f'echo Orchestra\\Library\\Plugin::instance()->library()'
+                   f'->pieceEditUrl({piece_id}, "{back}", "Spring & Concert");')
+check(edit_url.startswith(f"{BASE}{LIBRARY}&") and f"orchestra_piece={piece_id}" in edit_url,
+      "pieceEditUrl() links to the piece on the library page")
+_, _, body = conductor.request(edit_url[len(BASE):])
+page = body.decode()
+check(back_link(page) == (back, "Spring & Concert"), "the editor's back link leads where it was opened from")
+parts_tab = html.unescape(re.search(r'href="([^"]*orchestra_piece_tab=parts[^"]*)"', page).group(1))
+_, _, body = conductor.request(parts_tab[len(BASE):])
+page = body.decode()
+check(back_link(page) == (back, "Spring & Concert"), "the back link is kept on the other tab")
+_, _, body = conductor.request("/wp-admin/admin-post.php", data={
+    key: field(page, key) for key in ["action", "_wpnonce", "piece", "redirect_to", "orchestra_library_section"]})
+page = body.decode()
+cancel = re.search(r'href="([^"]*)">Cancel</a>', page)
+check("The piece has been saved." in page and back_link(page) == (back, "Spring & Concert")
+      and cancel is not None and html.unescape(cancel.group(1)) == back,
+      "the back link is kept after saving, and Cancel leads there too")
+_, _, body = conductor.request(f"{LIBRARY}&orchestra_piece={piece_id}&orchestra_back=https%3A%2F%2Fexample.com"
+                               "&orchestra_back_label=Evil")
+check(back_link(body.decode()) == (f"{BASE}{LIBRARY}", "Library"), "a back link to another site is ignored")
+
 # 2. Duplicate names are rejected and nothing changes
 by_name = {p["name"]: p["id"] for p in parts}
 _, _, body = save_piece(conductor, piece_id, {

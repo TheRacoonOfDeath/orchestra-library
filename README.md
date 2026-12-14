@@ -18,7 +18,8 @@ Part of the Orchestra plugin suite. Requires the [orchestra-core](https://github
 - The library page `[orchestra_library]`: members search and download; conductors, organizers and librarians create and edit
   pieces, parts and files there as well (or in **Library** in wp-admin); a click anywhere on a piece's card opens its editor. The piece editor has two
   tabs, each saved on its own: **Piece** (title, details, description and the files of the whole
-  piece) and **Parts** (the voices with their sheet music). Every part and every file
+  piece) and **Parts** (the voices with their sheet music). Opened from another page (e.g. the program
+  of a project, orchestra-projects 0.54), its back link leads there. Every part and every file
   of a piece has its own "Download" button; parts without a file say "No sheet music". The parts and
   the files of a piece are collapsed in its card ("12 parts", "2 piece files") and open with a click
 - With [orchestra-projects](https://github.com/TheRacoonOfDeath/orchestra-projects), a "?" next to
