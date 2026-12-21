@@ -146,7 +146,7 @@ final class DownloadController
         \header('X-Content-Type-Options: nosniff');
         \header('Cache-Control: private, no-store, max-age=0');
 
-        \readfile($path);
+        (new FileStreamer())->stream($path);
         exit;
     }
 

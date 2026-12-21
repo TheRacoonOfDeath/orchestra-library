@@ -161,7 +161,7 @@ download links (including one zip per project), and filters for preventing delet
 | `…\Piece` | Post type, repository, deletion guard |
 | `…\Part` | Part repository, voices and their labels, instruments, name rules, deletion with blockers |
 | `…\File` | File metadata, private storage, upload validation |
-| `…\Download` | Download endpoint, zip bundles, `Content-Disposition` |
+| `…\Download` | Download endpoint, zip bundles, streaming in chunks with a time limit, `Content-Disposition` |
 | `…\Admin` | Piece edit screen, list columns, Library → Instruments |
 | `…\Frontend` | `[orchestra_library]` shortcode, piece and instruments forms |
 | `…\Database` | Table schema and migrations, row helpers |

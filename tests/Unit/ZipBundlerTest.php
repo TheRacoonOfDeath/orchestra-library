@@ -20,10 +20,7 @@ final class ZipBundlerTest extends TestCase
 
     protected function tearDown(): void
     {
-        foreach ((array) \glob($this->directory . '/*') as $file) {
-            \unlink((string) $file);
-        }
-        \rmdir($this->directory);
+        $this->remove($this->directory);
     }
 
     public function testBundlesFilesUnderTheirNames(): void
@@ -51,6 +48,54 @@ final class ZipBundlerTest extends TestCase
             ['Score.pdf' => '1', 'score (2).pdf' => '2', '..-AC-DC.pdf' => '3'],
             $this->contents($archive)
         );
+    }
+
+    public function testStoresFilesWithoutCompression(): void
+    {
+        $archive = (new ZipBundler())->bundle([
+            ['path' => $this->file('a', \str_repeat('compressible ', 1000)), 'name' => 'Score.pdf'],
+        ], $this->directory);
+
+        $zip = new ZipArchive();
+        $this->assertTrue($zip->open($archive));
+        $stat = $zip->statIndex(0);
+        $zip->close();
+
+        $this->assertIsArray($stat);
+        $this->assertSame(ZipArchive::CM_STORE, $stat['comp_method']);
+    }
+
+    public function testDeletesOnlyStaleArchives(): void
+    {
+        $stale = $this->file('orchestra-library-old', 'zip');
+        \touch($stale, \time() - 7200);
+        $recent = $this->file('orchestra-library-new', 'zip');
+        $other = $this->file('other-old', 'zip');
+        \touch($other, \time() - 7200);
+        // Like the library's storage folder, if the temporary directory is the uploads folder.
+        $storage = $this->directory . '/orchestra-library-storage';
+        \mkdir($storage);
+        \file_put_contents($storage . '/sheet-music', 'pdf');
+        \touch($storage, \time() - 7200);
+
+        ZipBundler::deleteStale($this->directory, \time() - 3600);
+
+        $this->assertFileDoesNotExist($stale);
+        $this->assertFileExists($recent);
+        $this->assertFileExists($other);
+        $this->assertFileExists($storage . '/sheet-music');
+    }
+
+    private function remove(string $path): void
+    {
+        if (\is_dir($path)) {
+            foreach ((array) \glob($path . '/*') as $child) {
+                $this->remove((string) $child);
+            }
+            \rmdir($path);
+        } elseif (\is_file($path)) {
+            \unlink($path);
+        }
     }
 
     private function file(string $name, string $content): string

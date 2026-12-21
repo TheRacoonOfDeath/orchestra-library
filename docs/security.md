@@ -67,6 +67,15 @@ Downloads go through `wp-admin/admin-post.php?action=orchestra_library_download&
 - Responses are sent with `Cache-Control: private, no-store` and `X-Content-Type-Options: nosniff`
   as attachments.
 - Downloads change nothing and therefore use no nonce.
+- Files are sent in chunks of 1 MB (since 0.17.1). Sending stops when the client has left, and at
+  the latest after 10 minutes: PHP's `max_execution_time` does not count the time spent waiting for
+  a slow client, so a download could otherwise keep a PHP process busy without limit. A download
+  cut off this way is incomplete (shorter than its `Content-Length`), and the browser reports it.
+- A bundle is a temporary zip in WordPress's temporary directory (`get_temp_dir()`), named
+  `orchestra-library-…`. The files are stored uncompressed, since sheet music is compressed
+  already. The zip is deleted after the download; zips that a killed request left behind are
+  deleted when the next bundle is created, once they are older than an hour (only files directly
+  in that directory, never folders).
 
 ## Privacy
 
